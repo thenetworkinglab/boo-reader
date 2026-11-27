@@ -1,0 +1,15 @@
+# Build output. Release builds of dist/boo-reader.html are attached to
+# GitHub releases rather than committed.
+/dist/
+/wasm/build/
+/app/geist/geist.mjs
+/app/geist/geist.wasm
+
+# Local test material: point these at your own books.
+/testlib
+/testlib.json
+/boo2pdf/
+/SCOPE.md
+
+.DS_Store
+__pycache__/

@@ -1,0 +1,3 @@
+[submodule "geist"]
+	path = geist
+	url = https://github.com/cyberdotgent/geist.git

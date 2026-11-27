@@ -1,0 +1,44 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<!-- Copyright (C) 2026 thenetworkinglab -->
+<meta charset="utf-8">
+<title>geist.wasm browser smoke test</title>
+<style>
+  body { font: 15px/1.45 system-ui, sans-serif; margin: 2rem; max-width: 60rem; }
+  pre.log { background: #f4f4f4; padding: .75rem; }
+  #topic { border: 1px solid #ccc; padding: 1rem; margin-top: 1rem; }
+  #png { max-width: 100%; border: 1px solid #ccc; }
+</style>
+<h1>geist.wasm browser smoke test</h1>
+<p>Fetches a book over HTTP, hands the Blob to a worker that mounts it with WORKERFS, and renders.
+  <label>Book URL <input id="url" size="40" placeholder="URL of a .boo file, relative to this page"></label>
+  <button id="go">Open</button>
+  or <input type="file" id="file" accept=".boo,.BOO"></p>
+<pre class="log" id="log">loading worker…</pre>
+<img id="png" alt="">
+<div id="topic"></div>
+<script type="module">
+  const log = (s) => (document.getElementById('log').textContent += '\n' + s);
+  const worker = new Worker('./worker.mjs', { type: 'module' });
+  worker.onerror = (e) => log('worker error: ' + e.message);
+  worker.onmessage = ({ data }) => {
+    if (data.ready) { document.getElementById('log').textContent = 'worker ready'; return; }
+    if (!data.ok) { log('FAILED: ' + data.error); window.result = data; return; }
+    log(`libgeist ${data.version}\n${data.title} (${data.doc})\n${data.topics} topics, ${data.images} images`);
+    log(`open+info ${data.openMs} ms; all ${data.topics} topics rendered in ${data.allTopicsMs} ms`);
+    log(`showing topic ${data.topic.id}: ${data.topic.title}`);
+    const t = document.createElement('template');
+    t.innerHTML = data.html;
+    document.getElementById('topic').replaceChildren(t.content);
+    if (data.png) document.getElementById('png').src =
+      URL.createObjectURL(new Blob([data.png], { type: 'image/png' }));
+    window.result = { ...data, html: data.html.length, png: data.png?.length };
+  };
+  async function open(name, blob) { log(`opening ${name} (${blob.size} bytes)`); worker.postMessage({ name, blob }); }
+  document.getElementById('go').onclick = async () => {
+    const url = document.getElementById('url').value;
+    const r = await fetch(url);
+    open(url.split('/').pop(), await r.blob());
+  };
+  document.getElementById('file').onchange = (e) => { const f = e.target.files[0]; if (f) open(f.name, f); };
+</script>

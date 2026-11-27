@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BOO Reader</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 15a10 10 0 0 1 20 0v13.2l-3.3-2.6-3.4 2.6-3.3-2.6-3.3 2.6-3.4-2.6L6 28.2z' fill='%231f4e8c'/%3E%3Cellipse cx='12.4' cy='14.2' rx='1.9' ry='2.4' fill='%23fff'/%3E%3Cellipse cx='19.6' cy='14.2' rx='1.9' ry='2.4' fill='%23fff'/%3E%3Cellipse cx='16' cy='20' rx='1.5' ry='1.8' fill='%23fff'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="vendor/geist-html.css">
+  <link rel="stylesheet" href="app.css">
+  <script type="module" src="src/main.js"></script>
+</head>
+<body>
+  <header class="bar">
+    <a class="brand" href="#/" title="Library">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 15a10 10 0 0 1 20 0v13.2l-3.3-2.6-3.4 2.6-3.3-2.6-3.3 2.6-3.4-2.6L6 28.2z"/><ellipse class="ln" cx="12.4" cy="14.2" rx="1.9" ry="2.4"/><ellipse class="ln" cx="19.6" cy="14.2" rx="1.9" ry="2.4"/><ellipse class="ln" cx="16" cy="20" rx="1.5" ry="1.8"/></svg>
+      <span>BOO Reader</span>
+    </a>
+    <nav class="crumbs" id="crumbs"></nav>
+    <form id="lib-search" role="search" hidden>
+      <input type="search" name="q" placeholder="Search all books" aria-label="Search all books" autocomplete="off">
+    </form>
+    <div class="bar-tools">
+      <button id="font-down" title="Smaller text" aria-label="Smaller text">A−</button>
+      <button id="font-up" title="Larger text" aria-label="Larger text">A+</button>
+      <button id="theme" title="Theme" aria-label="Switch theme"></button>
+    </div>
+  </header>
+  <main id="main"></main>
+  <div id="drop-veil" hidden><div>Drop a folder or .boo files to open them</div></div>
+  <div id="lightbox" hidden><img alt=""><button aria-label="Close">×</button></div>
+  <div id="toast" role="status" hidden></div>
+  <input type="file" id="pick-dir" webkitdirectory hidden>
+  <input type="file" id="pick-files" accept=".boo,.BOO,.bks,.BKS" multiple hidden>
+</body>
+</html>
